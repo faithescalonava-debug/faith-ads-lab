@@ -1,103 +1,219 @@
 /* EDIT YOUR PORTFOLIO HERE.
-   Replace video: "" with a YouTube/Vimeo embed URL or a local MP4 path.
-   You can also change titles, copy, categories and project descriptions below.
-   All projects are labeled as portfolio studies; avoid inventing results or clients.
+   Each video lives in assets/work/ as three files:
+     <id>.mp4          full ad with sound (720p, volume evened to -14 LUFS)
+     <id>-preview.mp4  first 4 seconds, silent, loops in the carousel
+     <id>.jpg          poster frame
+   To add an ad: put its three files in assets/work/ and add one entry below.
+   category: "ugc", "vsl" or "story" (animation). client: "canbloom" marks CanBloom work.
 */
+const CALENDLY_URL = "https://calendly.com/faith-escalona-va"; // paste your Calendly link here, e.g. "https://calendly.com/your-name/15min"
+
 const projects = [
-  {
-    "id": "aiugc",
-    "num": "01",
-    "title": "UGC THAT FEELS NATIVE.",
-    "brand": "AI UGC AD",
-    "category": "ugc",
-    "type": "AI UGC AD",
-    "tone": "beauty",
-    "hook": "An attention-first, creator-style approach for the social feed.",
-    "idea": "Bring product storytelling into a natural UGC format using AI-assisted production.",
-    "execution": "AI-generated visuals, short-form pacing, editing and delivery for vertical viewing.",
-    "video": "https://drive.google.com/file/d/1nn-9TnOpaEQYv-7SQ-ptn_SF-ocDP8at/preview",
-    "poster": "https://drive.google.com/thumbnail?id=1nn-9TnOpaEQYv-7SQ-ptn_SF-ocDP8at&sz=w1200"
-  },
-  {
-    "id": "organicugc",
-    "num": "02",
-    "title": "AI MEETS ORGANIC UGC.",
-    "brand": "AI + ORGANIC UGC AD",
-    "category": "ugc",
-    "type": "UGC / SOCIAL AD",
-    "tone": "pet",
-    "hook": "Social-first creative that puts the message before the effects.",
-    "idea": "Blend AI-assisted scenes with a more organic UGC presentation.",
-    "execution": "Short-form editing and AI-supported visuals shaped for a familiar social viewing experience.",
-    "video": "https://drive.google.com/file/d/1uK9Hd3AIoG1V0QcBncuMxaZSs5G8N2TB/preview",
-    "poster": "https://drive.google.com/thumbnail?id=1uK9Hd3AIoG1V0QcBncuMxaZSs5G8N2TB&sz=w1200"
-  },
-  {
-    "id": "pixar",
-    "num": "03",
-    "title": "ANIMATION WITH PERSONALITY.",
-    "brand": "PIXAR-INSPIRED ANIMATED STYLE",
-    "category": "story",
-    "type": "AI ANIMATION",
-    "tone": "wonder",
-    "hook": "Stylized animation can make the opening seconds feel distinct.",
-    "idea": "Use animated storytelling as a visual format for creative advertising.",
-    "execution": "AI-assisted scene development, animation and editorial pacing.",
-    "video": "https://drive.google.com/file/d/1jPgIV2_ZadB2_JU5e69V8wrwMmInVABA/preview",
-    "poster": "https://drive.google.com/thumbnail?id=1jPgIV2_ZadB2_JU5e69V8wrwMmInVABA&sz=w1200"
-  },
-  {
-    "id": "stopmotion",
-    "num": "04",
-    "title": "STOP THE SCROLL IN 3D.",
-    "brand": "3D STOP-MOTION-STYLE ANIMATION",
-    "category": "story",
-    "type": "3D ANIMATION",
-    "tone": "wellness",
-    "hook": "An animated treatment offers a playful way to introduce a visual idea.",
-    "idea": "Explore dimensional, stop-motion-inspired creative built with AI tools.",
-    "execution": "AI-assisted visual generation and editing with emphasis on visual rhythm.",
-    "video": "https://drive.google.com/file/d/1B-P6Tm9_Pv3X7i05ztQRyTJX1fYw4n8c/preview",
-    "poster": "https://drive.google.com/thumbnail?id=1B-P6Tm9_Pv3X7i05ztQRyTJX1fYw4n8c&sz=w1200"
-  }
+  { id: "c0011", client: "canbloom", category: "ugc", type: "AI UGC · CANBLOOM", len: "0:30",
+    title: "IF YOUR DOG SCRATCHES AT NIGHT.",
+    hook: "The problem lands in the first two seconds, told by a creator in a real-feeling kitchen.",
+    idea: "Creator-style AI UGC that sells through a relatable moment with the dog.",
+    execution: "AI UGC scenes, consistent characters, captions and short-form pacing." },
+  { id: "c2v07", client: "canbloom", category: "story", type: "3D ANIMATION · CANBLOOM", len: "1:53",
+    title: "STILL SCRATCHING ON APOQUEL?",
+    hook: "An X-ray style 3D dog that shows the itch from the inside. Stops the scroll on look alone.",
+    idea: "Make an invisible problem visible, then bring in the product as the fix.",
+    execution: "3D animated scenes, mechanism visuals, voiceover and captions." },
+  { id: "stopmotion", category: "story", type: "3D STOP-MOTION STYLE", len: "0:56",
+    title: "MY NEUROPATHY STORY.",
+    hook: "Opens on a personal, emotional line, told in a handmade 3D look that doesn't feel like an ad.",
+    idea: "A first-person story ad: the pain, the nights, then the turn.",
+    execution: "AI-assisted 3D scenes, consistent characters, captions and story pacing." },
+  { id: "c0012", client: "canbloom", category: "vsl", type: "VSL · CANBLOOM", len: "2:03",
+    title: "IF YOU THINK LIQUID COLLAGEN IS A SCAM.",
+    hook: "Opens by saying the viewer's objection out loud.",
+    idea: "An expert talking head who meets the doubt head-on, then walks through the mistakes.",
+    execution: "AI talking head, supporting B-roll, captions and direct-response structure." },
+  { id: "kidney", category: "ugc", type: "AI UGC AD", len: "0:52",
+    title: "A MAN WITH DECLINING KIDNEY FUNCTION.",
+    hook: "Names the viewer's problem in the first line, with the product already on the counter.",
+    idea: "Problem-first AI UGC with a clear before and after.",
+    execution: "AI-generated creator scenes, keyword captions, B-roll and short-form pacing." },
+  { id: "c1", client: "canbloom", category: "story", type: "ANIMATED STORY · CANBLOOM", len: "2:46",
+    title: "SAME DAY. A YEAR LATER.",
+    hook: "Two dogs, one choice, a year apart.",
+    idea: "A story ad that sells by contrast instead of claims.",
+    execution: "Animated scenes, split-time storytelling, voiceover and music-led edit." },
+  { id: "looseskin", category: "ugc", type: "FAST-PACED UGC", len: "0:43",
+    title: "HOW TO GET RID OF LOOSE SKIN FAST.",
+    hook: "Bold hook text and a close-up problem shot in the first second.",
+    idea: "Explain the mechanism simply, then hand over to a trusted face.",
+    execution: "Fast cuts, mechanism visuals, talking head and punchy captions." },
+  { id: "c0014", client: "canbloom", category: "ugc", type: "UGC + COMPARISON · CANBLOOM", len: "1:43",
+    title: "BUYING LIQUID COLLAGEN FROM AMAZON?",
+    hook: "Opens on a buying decision the viewer is already making.",
+    idea: "The creator walks through competitor listings on screen, then makes the switch.",
+    execution: "AI UGC, screen-capture comparisons, captions and pacing." },
+  { id: "pixar", category: "story", type: "PIXAR-STYLE ANIMATION + SONG", len: "3:48",
+    title: "I WAS A HOUSEKEEPER IN BEVERLY HILLS.",
+    hook: "A story-song opening that feels like a short film, not an ad.",
+    idea: "Animated storytelling with an original song. Also delivered in Italian.",
+    execution: "AI-assisted character animation, music-led editing and lyric captions." },
+  { id: "c5", client: "canbloom", category: "vsl", type: "VSL · CANBLOOM", len: "3:05",
+    title: "EVERY GOLDEN OWNER MISSES THIS.",
+    hook: "A breed-specific call-out over a close-up of the problem.",
+    idea: "Speak to one breed's owners so the ad feels personal.",
+    execution: "Talking head, close-up B-roll with pointers, captions and VSL pacing." },
+  { id: "cholesterol", category: "vsl", type: "VSL / TALKING HEAD", len: "1:39",
+    title: "CLEAR THE CHOLESTEROL OUT OF YOUR BLOOD.",
+    hook: "A doctor and a visual demo that makes a hidden problem visible.",
+    idea: "Expert-led VSL that pairs every claim with something to look at.",
+    execution: "AI talking head, demo B-roll, captions and direct-response structure." },
+  { id: "c0013", client: "canbloom", category: "ugc", type: "AI UGC TESTIMONIAL · CANBLOOM", len: "0:52",
+    title: "SO WE DECIDED TO GIVE IT A SHOT.",
+    hook: "Starts mid-story, like a friend telling you what happened.",
+    idea: "A warm testimonial with real-feeling emotion and a clean product moment.",
+    execution: "AI UGC testimonial, B-roll with the dog, captions and pacing." },
+  { id: "clay41", client: "canbloom", category: "story", type: "CLAYMATION SALE AD · CANBLOOM", len: "0:24",
+    title: "LAST CHANCE: THE SALE ENDS TODAY.",
+    hook: "A claymation doctor with an urgent message.",
+    idea: "An urgency ad made for the final hours of a sale.",
+    execution: "Claymation-style animation, offer text and a hard CTA." }
 ];
-const grid = document.getElementById('project-grid');
-const dialog = document.getElementById('project-dialog');
-const dialogContent = document.getElementById('dialog-content');
-const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function artwork(p){
-  const fallback = `<div class="poster-art ${p.tone}" aria-hidden="true"><div class="art-orb"></div><div class="art-shape"></div><span class="poster-watermark">FAITH / ADS LAB ${p.num}</span><span class="poster-big">${p.id==='pixar'?'ANIMATED':p.id==='stopmotion'?'3D MOTION':p.id==='aiugc'?'AI UGC':'SOCIAL UGC'}</span></div>`;
-  return fallback + (p.poster ? `<img class="project-thumbnail" src="${escapeHTML(p.poster)}" alt="${escapeHTML(p.brand)} video preview" loading="lazy" onerror="this.hidden=true">` : '');
+
+const TABS = [["all", "ALL"], ["ugc", "UGC"], ["vsl", "VSL"], ["story", "ANIMATION"], ["canbloom", "CANBLOOM"]];
+const media = (p, kind) => `assets/work/${p.id}${kind === "preview" ? "-preview.mp4" : kind === "poster" ? ".jpg" : ".mp4"}`;
+const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+const matches = (p, tab) => tab === "all" || p.category === tab || p.client === tab;
+
+const carousel = document.getElementById("carousel");
+const tabsEl = document.getElementById("tabs");
+const dialog = document.getElementById("project-dialog");
+const dialogContent = document.getElementById("dialog-content");
+let currentTab = "all";
+let shown = projects;
+
+/* ---------- Carousel ---------- */
+const io = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting && !still.matches && !document.hidden) { v.preload = "auto"; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+    else v.pause();
+  });
+}, { rootMargin: "0px 200px" }) : null;
+
+function card(p) {
+  return `<button class="reel-clip" type="button" data-project="${p.id}" aria-label="Play ${escapeHTML(p.title)} with sound"><video data-preview muted loop playsinline preload="none" poster="${media(p, "poster")}" src="${media(p, "preview")}" aria-hidden="true"></video><span class="reel-type">${escapeHTML(p.type)}</span><span class="reel-len">${escapeHTML(p.len)}</span><span class="reel-info"><strong>${escapeHTML(p.title)}</strong><em>▶ WATCH WITH SOUND</em></span></button>`;
 }
-function draw(filter='all') {
-  const selected = projects.filter(p => filter === 'all' || p.category===filter);
-  grid.innerHTML = selected.map(p => `<article class="project-card" data-id="${p.id}"><button class="project-visual" type="button" aria-label="Explore ${escapeHTML(p.brand)} project" data-project="${p.id}">${artwork(p)}<span class="project-play">${p.video?'▶ PLAY THE SAMPLE':'↗︎ VIEW SAMPLE'}</span><span class="project-ratio">WATCH ON SITE</span></button><div class="project-meta"><span>${p.num} / ${escapeHTML(p.type)}</span><span>VIDEO SAMPLE ↗︎</span></div><button type="button" class="project-title" data-project="${p.id}">${escapeHTML(p.title)} <span class="project-vector-arrow"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M5 19 19 5M8 5h11v11"/></svg></span></button><p class="project-brand">${escapeHTML(p.brand)}</p></article>`).join('');
+function drawTabs() {
+  tabsEl.innerHTML = TABS.map(([key, label]) => {
+    const n = projects.filter(p => matches(p, key)).length;
+    if (!n) return "";
+    const on = key === currentTab;
+    return `<button class="tab${on ? " active" : ""}" type="button" data-tab="${key}" aria-pressed="${on}">${label} <span>${n}</span></button>`;
+  }).join("");
 }
-function videoMarkup(url) {
- if (!url) return '<div class="video-notice">VIDEO PREVIEW COMING SOON <span>↗︎</span><small>Explore the creative concept and execution notes for this portfolio study.</small></div>';
- let parsed;
- try { parsed = new URL(url, window.location.href); } catch (_) { return '<div class="video-notice">PREVIEW UNAVAILABLE</div>'; }
- if (!['https:', 'http:'].includes(parsed.protocol)) return '<div class="video-notice">PREVIEW UNAVAILABLE</div>';
- const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
- let embed = '';
- if (host === 'youtu.be') embed = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(parsed.pathname.slice(1))}`;
- else if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtube-nocookie.com') {
-   const id = parsed.pathname === '/watch' ? parsed.searchParams.get('v') : parsed.pathname.match(/^\/(?:shorts|embed)\/([^/]+)/)?.[1];
-   if (id) embed = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`;
- } else if (host === 'vimeo.com' || host === 'player.vimeo.com') {
-   const id = parsed.pathname.match(/\/(?:video\/)?(\d+)/)?.[1];
-   if (id) embed = `https://player.vimeo.com/video/${id}`;
- }
- if (host === 'drive.google.com' && parsed.pathname.includes('/file/d/') && parsed.pathname.endsWith('/preview')) return `<iframe src="${escapeHTML(parsed.href)}" title="Portfolio video" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>`;
- if (embed) return `<iframe src="${escapeHTML(embed)}" title="Portfolio project video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
- // Only self-hosted video files are supported here. Third-party non-embed pages cannot play as MP4s.
- if (!/\.(mp4|webm|mov)$/i.test(parsed.pathname)) return '<div class="video-notice">VIDEO LINK NEEDS AN EMBED URL <span>↗︎</span></div>';
- return `<video controls playsinline preload="metadata" src="${escapeHTML(parsed.href)}"></video>`;
+function drawCarousel() {
+  shown = projects.filter(p => matches(p, currentTab));
+  const once = shown.map(card).join("");
+  carousel.innerHTML = once + once.replace(/aria-label="[^"]*"/g, 'tabindex="-1" aria-hidden="true"');
+  carousel.scrollLeft = 0;
+  if (io) carousel.querySelectorAll("video[data-preview]").forEach(v => io.observe(v));
 }
-function openProject(id){const p=projects.find(x=>x.id===id);if(!p)return; dialogContent.innerHTML=`<div class="dialog-grid"><div class="dialog-video">${videoMarkup(p.video)}</div><div class="dialog-info"><span class="eyebrow">${escapeHTML(p.num)} / ${escapeHTML(p.type)}</span><h2 id="dialog-title">${escapeHTML(p.title)}</h2><p class="dialog-brand">${escapeHTML(p.brand)}</p><div class="dialog-detail"><b>THE HOOK</b><p>${escapeHTML(p.hook)}</p></div><div class="dialog-detail"><b>THE IDEA</b><p>${escapeHTML(p.idea)}</p></div><div class="dialog-detail"><b>THE EXECUTION</b><p>${escapeHTML(p.execution)}</p></div><span class="dialog-disclaimer">Creative sample · No ad performance results claimed</span></div></div>`;dialog.showModal();document.body.classList.add('dialog-open')}
-draw();
-document.addEventListener('click',e=>{const project=e.target.closest('[data-project]');if(project)openProject(project.dataset.project);const filter=e.target.closest('[data-filter]');if(filter){document.querySelectorAll('.filter').forEach(b=>{b.classList.toggle('active',b===filter);b.setAttribute('aria-pressed',String(b===filter))});draw(filter.dataset.filter);}});
-document.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener('close',()=>{document.body.classList.remove('dialog-open');dialogContent.innerHTML=''});
-const toggle=document.querySelector('.menu-toggle'),mobile=document.querySelector('.mobile-nav');toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));mobile.classList.toggle('open',open);toggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu')});mobile.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mobile.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation menu')}));
-window.addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.transform=`scaleX(${h.scrollTop / Math.max(1,h.scrollHeight-h.clientHeight)})`},{passive:true});
-document.getElementById('year').textContent=String(new Date().getFullYear());
+function setTab(key) { currentTab = key; drawTabs(); drawCarousel(); }
+
+/* Continuous glide. The list is drawn twice so it can loop without a jump.
+   It pauses while the visitor hovers, touches, drags or focuses inside, while the player is open,
+   while it is off screen, and for anyone who asks for reduced motion. Swiping still works. */
+const SPEED = 38; // pixels per second
+let paused = false, onScreen = false, last = 0, pos = 0;
+function glide(now) {
+  const dt = last ? Math.min(64, now - last) : 0; last = now;
+  const half = carousel.scrollWidth / 2;
+  if (!paused && onScreen && !still.matches && !document.hidden && !dialog.open && half > carousel.clientWidth) {
+    pos = (Math.abs(pos - carousel.scrollLeft) > 2 ? carousel.scrollLeft : pos) + SPEED * dt / 1000;
+    if (pos >= half) pos -= half;
+    carousel.scrollLeft = pos;
+  } else pos = carousel.scrollLeft;
+  if (pos >= half && half > 0) { pos -= half; carousel.scrollLeft = pos; }
+  requestAnimationFrame(glide);
+}
+requestAnimationFrame(glide);
+let resume = null;
+const hold = () => { paused = true; clearTimeout(resume); };
+const release = (ms) => { clearTimeout(resume); resume = setTimeout(() => { paused = false; }, ms); };
+carousel.addEventListener("mouseenter", hold);
+carousel.addEventListener("mouseleave", () => release(0));
+carousel.addEventListener("focusin", hold);
+carousel.addEventListener("focusout", () => release(0));
+carousel.addEventListener("touchstart", hold, { passive: true });
+carousel.addEventListener("touchend", () => release(3000), { passive: true });
+if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(carousel);
+carousel.addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); carousel.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * 290, behavior: "smooth" }); } });
+/* Drag with the mouse on desktop (touch already swipes natively). A drag does not count as a click. */
+let drag = null, dragged = false;
+carousel.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; drag = { x: e.clientX, left: carousel.scrollLeft }; dragged = false; });
+window.addEventListener("pointermove", e => { if (!drag) return; const dx = e.clientX - drag.x; if (Math.abs(dx) > 6) { dragged = true; carousel.classList.add("dragging"); } carousel.scrollLeft = drag.left - dx; });
+window.addEventListener("pointerup", () => { if (!drag) return; drag = null; carousel.classList.remove("dragging"); });
+carousel.addEventListener("click", e => { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
+
+/* ---------- Player ---------- */
+let playIndex = 0;
+function renderPlayer() {
+  const p = shown[playIndex];
+  dialogContent.innerHTML = `<div class="dialog-grid"><div class="dialog-video"><video controls autoplay playsinline preload="auto" poster="${media(p, "poster")}" src="${media(p, "full")}"></video><div class="dialog-nav"><button type="button" class="dialog-step" data-step="-1" aria-label="Previous ad">← PREV</button><span>${playIndex + 1} / ${shown.length}</span><button type="button" class="dialog-step" data-step="1" aria-label="Next ad">NEXT →</button></div></div><div class="dialog-info"><span class="eyebrow">${escapeHTML(p.type)} · ${escapeHTML(p.len)}</span><h2 id="dialog-title">${escapeHTML(p.title)}</h2><div class="dialog-detail"><b>THE HOOK</b><p>${escapeHTML(p.hook)}</p></div><div class="dialog-detail"><b>THE IDEA</b><p>${escapeHTML(p.idea)}</p></div><div class="dialog-detail"><b>THE EXECUTION</b><p>${escapeHTML(p.execution)}</p></div><a class="button button-accent dialog-cta" href="#contact" data-close-dialog>WANT ONE LIKE THIS? <span>↗︎</span></a></div></div>`;
+}
+function openProject(id) {
+  if (!shown.some(p => p.id === id)) setTab("all");
+  playIndex = Math.max(0, shown.findIndex(p => p.id === id));
+  renderPlayer();
+  if (!dialog.open) { dialog.showModal(); document.body.classList.add("dialog-open"); }
+}
+function step(d) { playIndex = (playIndex + d + shown.length) % shown.length; renderPlayer(); }
+
+/* ---------- Wiring ---------- */
+document.addEventListener("click", e => {
+  const project = e.target.closest("[data-project]");
+  if (project) openProject(project.dataset.project);
+  const tab = e.target.closest("[data-tab]");
+  if (tab) setTab(tab.dataset.tab);
+  const s = e.target.closest("[data-step]");
+  if (s) step(Number(s.dataset.step));
+  if (e.target.closest("[data-close-dialog]")) dialog.close();
+  const interest = e.target.closest("[data-interest]");
+  if (interest) { const sel = document.getElementById("interest"); if (sel) sel.value = interest.dataset.interest; }
+});
+dialog.addEventListener("keydown", e => {
+  if (e.target.tagName === "VIDEO") return;
+  if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); step(1); }
+  if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); step(-1); }
+});
+let touchY = null;
+dialog.addEventListener("touchstart", e => { touchY = e.touches[0].clientY; }, { passive: true });
+dialog.addEventListener("touchend", e => {
+  if (touchY == null || e.target.closest("video, .dialog-info")) { touchY = null; return; }
+  const dy = e.changedTouches[0].clientY - touchY; touchY = null;
+  if (Math.abs(dy) > 60) step(dy < 0 ? 1 : -1);
+});
+document.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
+dialog.addEventListener("close", () => { document.body.classList.remove("dialog-open"); dialogContent.innerHTML = ""; });
+document.addEventListener("visibilitychange", () => { if (document.hidden) document.querySelectorAll("video[data-preview]").forEach(v => v.pause()); });
+
+const cal = document.getElementById("calendly-link");
+if (cal) { if (CALENDLY_URL) cal.href = CALENDLY_URL; else { cal.href = "#contact-form"; cal.removeAttribute("target"); } }
+
+const toggle = document.querySelector(".menu-toggle"), mobile = document.querySelector(".mobile-nav");
+toggle.addEventListener("click", () => { const open = toggle.getAttribute("aria-expanded") !== "true"; toggle.setAttribute("aria-expanded", String(open)); mobile.classList.toggle("open", open); toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu"); });
+mobile.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { mobile.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); toggle.setAttribute("aria-label", "Open navigation menu"); }));
+window.addEventListener("scroll", () => { const h = document.documentElement; document.getElementById("progress").style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)})`; }, { passive: true });
+document.getElementById("year").textContent = String(new Date().getFullYear());
+
+drawTabs(); drawCarousel();
+
+/* Sticky phone button hides over the hero and the contact section. */
+const sticky = document.getElementById("sticky-cta");
+if (sticky && "IntersectionObserver" in window) {
+  const seen = new Set();
+  const so = new IntersectionObserver(entries => {
+    entries.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+    sticky.classList.toggle("hide", seen.size > 0);
+  });
+  [document.querySelector(".hero"), document.getElementById("contact")].forEach(el => el && so.observe(el));
+}

@@ -1,9 +1,9 @@
-FAITH / ADS LAB — V2
+FAITH / ADS LAB — V3 (video showcase)
 
-Upload this entire extracted folder to Netlify Drop.
+The site deploys from GitHub to Netlify.
 
-UPDATES: Stronger contact CTA under project gallery; direct hero contact button; polished portfolio-study wording; video link parsing (YouTube Shorts, YouTube, Vimeo, MP4/WebM); mobile layout polish; improved navigation labels.
+V3 UPDATES: videos are hosted on the site itself (no Google Drive embeds), a moving reel at the top of the work section, a 9:16 grid where every card loops its first 4 seconds on mute, a player with sound plus Prev/Next and a "Want one like this?" button, and a share image (assets/og.jpg) for links posted on Facebook, LinkedIn or Upwork.
 
-TO ADD VIDEOS: Edit script.js, and replace video: '' with a public YouTube, Vimeo, or local assets/video-name.mp4 URL for each project. Add your local video files under assets/. Set poster: 'assets/your-thumbnail.jpg' to supply a photo thumbnail.
+TO ADD A VIDEO: put three files in assets/work/ (<id>.mp4, <id>-preview.mp4, <id>.jpg) and add one entry to the projects list at the top of script.js.
 
-Do not imply that portfolio creative studies are paid campaign results.
+Keep client work off the site until the client has said yes. Do not imply that creative samples are paid campaign results.
