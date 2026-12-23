@@ -244,3 +244,6 @@
 .carousel{scroll-snap-type:none;scrollbar-width:none}
 .carousel::-webkit-scrollbar{display:none}
 .carousel{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 0,#000 92%,transparent)}
+
+/* Work cards: long format labels shorten instead of running into the length badge */
+.reel-clip .reel-type{max-width:calc(100% - 70px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
